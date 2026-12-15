@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>フォント見比べ帳｜うさとあそ部</title>
+<meta name="description" content="Google Fontsの日本語フォント68種類を、同じ文章・太さ・大きさでぜんぶ見比べられるフォント見本帳。">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Zen+Maru+Gothic:wght@400;700&family=Klee+One:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#C3D6EC;--dk:#4E3216;--card:#D9E5F3;--sky:#4E3216;--cr:#33200D;--ink:#2E1D0C;--mut:#5C4630;--line:#97AFCB;--field:#E8EFF8;--pin:#F4E9DC}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 'Zen Maru Gothic',sans-serif;overflow-x:clip;
+background-image:radial-gradient(120% 80% at 20% 0%,#D3E1F0 0%,transparent 60%),radial-gradient(90% 70% at 90% 100%,#B5CCE5 0%,transparent 60%)}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
+header.band{padding-top:calc(env(safe-area-inset-top,0px) + clamp(36px,6vw,72px))}
+h1{font:400 clamp(48px,9vw,112px)/.95 'Instrument Serif',Georgia,serif;color:var(--sky);margin:0}
+.jp{font:600 clamp(20px,2.6vw,28px)/1.5 'Klee One',serif;color:var(--cr);margin:14px 0 6px}
+.intro{color:var(--mut);max-width:46em;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stats span{background:var(--field);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px}
+.stats b{color:var(--cr);font-size:17px}
+h2{font:600 22px/1.4 'Klee One',serif;color:var(--cr);margin:0 0 14px}
+.step{color:var(--sky);font:400 28px 'Instrument Serif',serif;margin-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.seg button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--sky);color:#FAF6F2;border-color:var(--sky);font-weight:700}
+.chip small{opacity:.75;margin-left:4px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cr);outline-offset:2px}
+.inputs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:640px){.inputs{grid-template-columns:1fr}}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:var(--ink)}
+.tabs{display:flex;gap:4px;margin:0 0 18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tab{font:inherit;min-height:44px;padding:8px 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);cursor:pointer;font-size:17px;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--cr);border-bottom-color:var(--cr);font-weight:700}
+.ctrl{display:grid;gap:14px;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:22px}
+.ctrl .lb{font-size:13px;color:var(--mut);margin:0 0 6px;font-weight:700;letter-spacing:.04em}
+.ctrl .row2{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font-size:14px;padding:6px 14px;min-height:40px}
+input[type=range]{width:min(260px,70vw);accent-color:var(--sky);height:40px}
+.ck{display:flex;align-items:center;gap:8px;min-height:40px;font-size:15px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--sky)}
+.count{font-size:14px;color:var(--mut);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.fc.on{background:var(--pin);border-color:var(--sky)}
+.fc .s{color:var(--sky);font-size:var(--fs,32px);line-height:1.35;overflow-wrap:anywhere;min-height:1.35em}
+.fc .el{font-size:17px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere;border-top:1px dashed var(--line);padding-top:8px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fc .n{font-weight:700;color:var(--cr);font-size:17px;line-height:1.4}
+.pinb{font:inherit;font-size:13px;flex:none;min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--sky);background:transparent;color:var(--sky);cursor:pointer}
+.on .pinb{background:var(--sky);color:#FAF6F2}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.meta span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mut);background:rgba(255,255,255,.25)}
+.meta .src{border-color:var(--cr);color:var(--cr)}
+.meta .kx{border-color:#A0522D;color:#8A3E14}
+.wts{display:flex;flex-wrap:wrap;gap:4px}
+.wts button{font:inherit;border:1px solid var(--line);background:transparent;border-radius:4px;padding:2px 6px 0;min-width:40px;min-height:44px;cursor:pointer;color:var(--sky);display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.wts button b{font-size:22px}
+.wts button i{font-style:normal;font-size:10px;color:var(--mut);font-family:'Zen Maru Gothic',sans-serif;font-weight:400}
+.wts button[aria-pressed=true]{background:var(--sky);color:#FAF6F2;border-color:var(--sky)}
+.wts button[aria-pressed=true] i{color:#F4E9DC}
+.fc p{margin:0;font-size:14px;color:var(--mut)}
+.fc a{color:var(--sky);font-size:14px}
+.match{font-size:13px;color:var(--cr)}
+.empty{color:var(--mut);padding:24px 0}
+.group{margin-bottom:32px}
+.group h3{font:600 20px 'Klee One',serif;color:var(--cr);margin:0 0 12px;border-top:1px solid var(--line);padding-top:16px}
+.group h3 small{font:400 14px 'Zen Maru Gothic',sans-serif;color:var(--mut);margin-left:8px}
+.list .grid{grid-template-columns:1fr;gap:0}
+.list .fc{flex-direction:row;align-items:baseline;gap:16px;border-radius:0;border-width:0 0 1px;background:transparent;padding:12px 4px}
+.list .fc.on{background:var(--pin)}
+.list .fc .top{flex:0 0 280px;align-items:center;gap:8px}
+.list .pinb{min-height:32px;padding:2px 10px;font-size:12px}
+.list .fc .s{flex:1}
+.list .fc .el,.list .fc .meta,.list .fc .wts,.list .fc p,.list .fc a,.list .fc .match{display:none}
+@media(max-width:640px){.list .fc{flex-direction:column;gap:4px}.list .fc .top{flex:none;flex-direction:row;width:100%}}
+.cmp{background:var(--pin);border:1.5px solid var(--sky);border-radius:6px;padding:16px;margin-bottom:22px}
+.cmp h3{font:600 19px 'Klee One',serif;color:var(--cr);margin:0 0 4px}
+.cmp .hint{margin:0 0 8px}
+.cmp .r{display:grid;grid-template-columns:200px 1fr auto;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding:10px 0}
+.cmp .r .nm{font-weight:700;color:var(--cr);font-size:15px}
+.cmp .r .nm small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.cmp .r .sm{color:var(--sky);font-size:var(--fs,32px);line-height:1.35;overflow-wrap:anywhere}
+.cmp .x{font:inherit;font-size:13px;border:0;background:none;color:var(--mut);cursor:pointer;min-height:40px;text-decoration:underline}
+@media(max-width:640px){.cmp .r{grid-template-columns:1fr auto}.cmp .r .sm{grid-column:1/-1;grid-row:2}}
+.prompt{background:var(--field);border:1.5px solid var(--sky);color:var(--ink);padding:20px;white-space:pre-wrap;font-size:15px;line-height:1.8;margin:0}
+.copy{font:inherit;min-height:44px;padding:8px 22px;border-radius:999px;border:0;background:var(--dk);color:#FAF6F2;font-weight:700;cursor:pointer;margin-top:12px}
+.hint{font-size:13px;color:var(--mut);margin-top:8px}
+.legend{font-size:13px;color:var(--mut);margin:0}
+footer{color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header class="band">
+<h1>Font Finder</h1>
+<p class="jp">日本語フォントを、ぜんぶ並べて見比べよう</p>
+<p class="intro">Google Fontsの日本語フォント68種類を、同じ文章でずらっと並べました。雰囲気タグにたよらず、形・太さ・漢字が使えるか、を自分の目で見て、しっくりくる組み合わせを選んでね。気になるフォントは「比べる」で上にまとめて並べられるよ。</p>
+<div class="stats" id="stats"></div>
+</header>
+
+<section class="band" style="padding-top:0">
+<h2><span class="step">1</span>見本の文字</h2>
+<div class="inputs">
+<div><label for="tja">日本語</label><input type="text" id="tja" value="わたしらしく、暮らす。"></div>
+<div><label for="ten">英語</label><input type="text" id="ten" value="Be yourself, gently."></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<h2><span class="step">2</span>見比べる</h2>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="tab-ja" aria-selected="true">日本語ぜんぶ</button>
+<button class="tab" role="tab" id="tab-rec" aria-selected="false">雰囲気から探す</button>
+<button class="tab" role="tab" id="tab-en" aria-selected="false">英字フォント</button>
+</div>
+<div id="cmp"></div>
+<div id="ctrl"></div>
+<div id="out"></div>
+</section>
+
+<section class="band" style="padding-top:0">
+<h2><span class="step">3</span>AIに渡すプロンプト</h2>
+<pre class="prompt" id="prompt"></pre>
+<button class="copy" id="copy">コピーする</button>
+<p class="hint" id="copied" aria-live="polite"></p>
+</section>
+
+<footer class="band">漢字の記号　◎：ふだん使う漢字がだいたい使える　△：一部の漢字だけ（足りない字は別のフォントで表示されます）　×：かな・英数字のみ。<br>見え方は太さ・文字間・余白でも変わります。商用利用の条件は各フォントの配布元で確認してね。</footer>
+
+<script>
+{
+const MOODS=['自然体・ナチュラル','やさしい・親しみ','上品・高級感','落ち着き・繊細','シンプル・ミニマル','信頼感・読みやすさ','手仕事・温かみ','元気・ポップ','和・レトロ','スタイリッシュ・洗練'];
+const CATS=['明朝','ゴシック','丸ゴシック','手書き風','筆・和','ポップ・デザイン'];
+const CATD={'明朝':'線に強弱があり、とめ・はらいがある。上品・知的・和の印象','ゴシック':'線の太さが均一。すっきり、読みやすい','丸ゴシック':'線の端が丸い。やさしく親しみやすい','手書き風':'人が書いたような揺らぎ。温かみ・ゆるさ','筆・和':'筆で書いた文字。和の雰囲気、季節の行事に','ポップ・デザイン':'見出し・タイトル用の個性的な書体。本文には不向き'};
+const G='Google Fonts';
+const R=(a,b,s=100)=>{const o=[];for(let i=a;i<=b;i+=s)o.push(i);return o};
+const W9=R(100,900),N=[400];
+// [名前, 分類, 太さ, 漢字(◎△×), ひとこと, 雰囲気, 配布元]
+const J=[
+['Noto Serif JP','明朝',R(200,900),'◎','クセが少なく上品な明朝。長い文章にも',[2,5]],
+['Shippori Mincho','明朝',R(400,800),'◎','しなやかで品のある明朝。美容や大人っぽいブランドに',[2,3,8]],
+['Shippori Mincho B1','明朝',R(400,800),'◎','Shippori Minchoに、印刷のような墨だまりがついた版',[8,3]],
+['Zen Old Mincho','明朝',[400,500,600,700,900],'◎','少しレトロで落ち着いた明朝。和の雰囲気にも',[3,8,2]],
+['Sawarabi Mincho','明朝',N,'◎','細くすっきりした明朝。静かで繊細な印象',[3,4]],
+['Hina Mincho','明朝',N,'◎','ふところが広く、やわらかい明朝。かわいさと上品さの間',[1,2]],
+['Kaisei Opti','明朝',[400,500,700],'◎','読みやすく整った明朝。本文にも見出しにも',[2,5]],
+['Kaisei Decol','明朝',[400,500,700],'◎','線の先が丸く、装飾的でやさしい明朝',[1,2]],
+['Kaisei HarunoUmi','明朝',[400,500,700],'◎','筆の流れを感じる、のびやかな明朝',[3,8]],
+['Kaisei Tokumin','明朝',[400,500,700,800],'◎','レトロで味わいのある明朝。昔の雑誌のような雰囲気に',[8,2]],
+['BIZ UDMincho','明朝',[400,700],'◎','読みやすさ重視のユニバーサルデザイン明朝（文字幅が一定）',[5]],
+['BIZ UDPMincho','明朝',[400,700],'◎','BIZ UDMinchoの、かなの幅が自然な版',[5,2]],
+['Zen Antique','明朝',N,'◎','古い活字のような、少し太めのアンティーク明朝',[8]],
+['Zen Antique Soft','明朝',N,'◎','Zen Antiqueの角を丸くした、やわらかいレトロ明朝',[8,1]],
+['Shippori Antique','明朝',N,'◎','かなは明朝、漢字はゴシック風の「アンチック体」。マンガのセリフのよう',[8,6]],
+['Shippori Antique B1','明朝',N,'◎','Shippori Antiqueに墨だまりがついた版',[8,6]],
+['New Tegomin','明朝',N,'◎','昭和の手書き看板のような、レトロな明朝',[8,6]],
+['Aoboshi One','明朝',N,'◎','太くてどっしりした、見出し用の明朝',[8,9]],
+['Noto Sans JP','ゴシック',W9,'◎','定番のゴシック。とにかく読みやすい本文向け',[4,5]],
+['M PLUS 1p','ゴシック',[100,300,400,500,700,800,900],'◎','軽やかで明るいゴシック。太さの種類が多い',[4,7]],
+['M PLUS 1','ゴシック',W9,'◎','M PLUSの新しい版。すっきり現代的',[4,9]],
+['M PLUS 2','ゴシック',W9,'◎','M PLUS 1より、かなが少しやわらかい',[4,1]],
+['M PLUS 1 Code','ゴシック',R(100,700),'◎','文字幅が一定のゴシック。表や数字を揃えたいときに',[4]],
+['Zen Kaku Gothic New','ゴシック',[300,400,500,700,900],'◎','すっきり洗練されたゴシック。ミニマルなデザインに',[4,9]],
+['Zen Kaku Gothic Antique','ゴシック',[300,400,500,700,900],'◎','かながクラシックな形のゴシック。落ち着いた印象',[3,8]],
+['Sawarabi Gothic','ゴシック',N,'◎','細めで素直なゴシック',[4,0]],
+['Kosugi','ゴシック',N,'◎','シンプルで素朴なゴシック',[4,0]],
+['BIZ UDGothic','ゴシック',[400,700],'◎','読みやすさ重視のユニバーサルデザイン（文字幅が一定）',[5]],
+['BIZ UDPGothic','ゴシック',[400,700],'◎','誰にでも読みやすいユニバーサルデザインのゴシック',[5]],
+['Murecho','ゴシック',W9,'◎','やや縦長でシャープ。スタイリッシュな見出しに',[9,4]],
+['IBM Plex Sans JP','ゴシック',R(100,700),'◎','きちっとした知的なゴシック。資料やビジネスに',[5,9]],
+['LINE Seed JP','ゴシック',[100,400,700,800],'◎','親しみやすく読みやすいゴシック',[4,1,5]],
+['Zen Maru Gothic','丸ゴシック',[300,400,500,700,900],'◎','丸みがあってやさしい。本文にも見出しにも使いやすい',[1,0,4]],
+['M PLUS Rounded 1c','丸ゴシック',[100,300,400,500,700,800,900],'◎','明るく親しみやすい丸ゴシック。太さの種類が多い',[1,7]],
+['Kosugi Maru','丸ゴシック',N,'◎','素直でクセの少ない丸ゴシック',[1,4]],
+['Kiwi Maru','丸ゴシック',[300,400,500],'◎','素朴でやわらかい。ナチュラルなブランドの見出しに',[0,1,6]],
+['Tsukimi Rounded','丸ゴシック',R(300,700),'△','ころんとした、かわいい丸ゴシック',[1,7]],
+['Huninn','丸ゴシック',N,'◎','台湾生まれの丸ゴシック。日本語のかなも入っているよ',[1,7]],
+['Klee One','手書き風',[400,600],'◎','えんぴつで書いたような、繊細で人の温かみがある書体',[0,1,6]],
+['Yomogi','手書き風',N,'◎','ゆるい手書き文字。ほっこり、かわいい雰囲気に',[6,7,0]],
+['Zen Kurenaido','手書き風',N,'◎','細いペンで書いたような、素朴な手書き',[0,6,3]],
+['Yusei Magic','手書き風',N,'◎','マジックで書いたような、元気な手書き',[6,7]],
+['Hachi Maru Pop','手書き風',N,'◎','丸文字の手書き。キュートでポップ',[7,1]],
+['Slackside One','手書き風',N,'△','ゆるっと力の抜けた手書き',[6,7]],
+['Kapakana','手書き風',[300,400],'×','手書き風のかな専用フォント。漢字は別フォントと組み合わせて',[6,1]],
+['Yuji Syuku','筆・和',N,'◎','やわらかい筆文字。和の品のよさ',[8,2]],
+['Yuji Boku','筆・和',N,'◎','力強い筆文字',[8]],
+['Yuji Mai','筆・和',N,'◎','流れるような筆文字',[8,2]],
+['Yuji Hentaigana Akari','筆・和',N,'×','昔の「変体仮名」が使える筆文字',[8]],
+['Yuji Hentaigana Akebono','筆・和',N,'×','変体仮名の筆文字（太め）',[8]],
+['Mochiy Pop One','ポップ・デザイン',N,'◎','ぽってり太い、ポップなゴシック',[7]],
+['Mochiy Pop P One','ポップ・デザイン',N,'◎','Mochiy Pop Oneの、かなの幅が自然な版',[7]],
+['Potta One','ポップ・デザイン',N,'◎','筆で描いたような太い丸み。元気で楽しい',[7,8]],
+['Cherry Bomb One','ポップ・デザイン',N,'◎','ぽってり丸くてポップ。イベントやサムネのタイトルに',[7]],
+['Darumadrop One','ポップ・デザイン',N,'△','だるまのように丸く太い',[7]],
+['Dela Gothic One','ポップ・デザイン',N,'◎','太くて存在感のあるゴシック。インパクト重視の見出しに',[7,9]],
+['Rampart One','ポップ・デザイン',N,'◎','立体的なふち取り文字',[7]],
+['Reggae One','ポップ・デザイン',N,'◎','角ばった太字。力強くワイルド',[7,9]],
+['RocknRoll One','ポップ・デザイン',N,'◎','角に丸みのある太いゴシック。にぎやかに',[7]],
+['Stick','ポップ・デザイン',N,'◎','棒を組み合わせたような直線的な書体',[9,7]],
+['Train One','ポップ・デザイン',N,'◎','二重線でできた、線路のような書体',[7]],
+['DotGothic16','ポップ・デザイン',N,'◎','ドット絵（レトロゲーム風）のゴシック',[7,8]],
+['Rock 3D','ポップ・デザイン',N,'×','飛び出すような3D文字',[7]],
+['Chokokutai','ポップ・デザイン',N,'◎','彫刻刀で彫ったような、版画風の文字',[6,8]],
+['Palette Mosaic','ポップ・デザイン',N,'×','モザイクタイル風の文字',[7]],
+['Shizuru','ポップ・デザイン',N,'×','しずくのようにとろける文字',[7]],
+['Monomaniac One','ポップ・デザイン',N,'△','細長くクセのある、個性派ゴシック',[9,7]],
+['WDXL Lubrifont JP N','ポップ・デザイン',N,'◎','縦長でシャープな見出し用ゴシック',[9]],
+['刻ゴシック','ゴシック',N,'◎','ひらがな・カタカナが小さめの独特なリズム。うさしほもたまに使用',[9,4],'無料配布（フリーフォントの樹）'],
+['Kanata（かなたとひなた）','ポップ・デザイン',N,'◎','うさしほのリール動画の定番。被りにくく世界観が出る',[0,1],'有料（フロップデザイン）'],
+].map(a=>({n:a[0],l:'ja',c:a[1],w:a[2],k:a[3],d:a[4],m:a[5],s:a[6]||G}));
+const E=[
+['Cormorant Garamond','セリフ体',[300,400,500,600,700],'クラシカルで繊細。ナチュラルにも高級感にも',[2,3,0]],
+['Playfair Display','セリフ体',R(400,900),'コントラストが強く華やか。ファッションや美容に',[2]],
+['Bodoni Moda','セリフ体',R(400,900),'モード感のある細身のセリフ。雑誌のような見出しに',[2,9]],
+['Instrument Serif','セリフ体',N,'少し縦長でエディトリアル。この講座スライドの見出しにも使用',[9,2,3]],
+['Montserrat','サンセリフ体',W9,'幾何学的でモダン。どんな場面にも使いやすい',[4,7]],
+['Inter','サンセリフ体',W9,'クセがなく読みやすい。UIや資料に',[4,5]],
+['Josefin Sans','サンセリフ体',R(100,700),'細身で洗練。ヴィンテージ感もある英字見出しに',[9,4,3]],
+['Raleway','サンセリフ体',W9,'上品ですっきり。大人っぽいブランドの英字に',[9,2]],
+['Quicksand','サンセリフ体',R(300,700),'丸みがあってやさしい英字',[1,0]],
+['Nunito','サンセリフ体',R(200,1000),'まるっと親しみやすい。コミュニティや教育に',[1,7]],
+['Caveat','手書き体',R(400,700),'ささっと書いたような手書き。アクセントの一言に',[6,0,1]],
+['Dancing Script','筆記体',R(400,700),'やわらかい筆記体。ロゴやひとことに（本文には使わない）',[1,2]],
+['Anton','サンセリフ体',N,'太く縦長で力強い。インパクトのある見出しに',[7]],
+['Bebas Neue','サンセリフ体',N,'大文字だけのシャープな見出し用',[7,9]],
+].map(a=>({n:a[0],l:'en',c:a[1],w:a[2],k:'',d:a[3],m:a[4],s:G}));
+const ALL=[...J,...E];
+const KIMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABUIAAACLCAYAAACk5OPWAAA9zUlEQVR4nO3dedytU/3/8dfBOQ4WjnlqIVOI5WuMUkkIkSlDJBVCyJxU1E8pQ8lQhkqRkqFCpga+qJCZJWNkWIbM0zI7zu+PdR3fc+5zn3uvve/r2vva+3o/H4/7Uefe67quj3Pu695rf661Ph8QERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERGRYYzpdQAiIiIiIiJSPWfNMsASwCPA3T7ESRVeywAfARYG7gP+4UN8p6rriYiI5FAiVEREREREZIA5a1YGfgx8cIpv3wbs5UO8poLrfQY4Dph/im/fAezkQ7y17OuJiIjkUiJURERERERkQDlrFgbuAuYc5uXXgVV8iHeXeL3VgesZ/rPmk8BSPsRY1vVERETaMUOvAxAREREREZHK7MDwSVCA8cDOJV9vW6a/4GYB4OMlX09ERCSbEqEiIiIiIiKDa7EWry9e8vUWaPH6giVfT0REJJsSoSIiIiIiIoNrplG+3q5W5ddUnk1ERHpGiVAREREREREREREZeEqEioiIiIiIiIiIyMDTtgQREREREZEucNaMAY4EvgjM2+NwmuJJ4BfAN3yIk3odjIiI9JZWhIqIiIiIiHTHHsBXURK0mxYADgF263UgIiLSe2UXxhYREamcs2ZR4NvAhsDMgAfOAn7lQ3yjh6GJiIiMZM9eB9BgXwJO6XUQdab5lYg0gbbGi4hIX3HWrANcCswyzMtPAMcCp/gQYzfjEhERacVZ8wowa6/jaKjHfYiL9DqIutL8qnmcNWOBzYC1gBmB24Df6d9YBl3jEqHOmmWBXYCVgXeA64GTfYiP9TQwERFpyVkzH3AfMKHF0MeBfXyIv6s8KBERkUzOmluB/+l1HA11uQ9x/V4HUUeaXzWPs2Yp4EJg+SEvPQl81od4efejEumORtUIddZ8DbgDOABYF1gP+AZwt7Pmk72MTUREsmxH60k6wMLAec6aS501Wv0hIiJ1cVSvA2iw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x1mzPanD+3A9Tp4HriUlSy/2Id7fzdhEBkVTEqHjgZyVJV/xIZ5YdTwiIiIiIiKdUiJUZHA5axYAtgKWIOUx/g3cCNyjbe8io9eIGqFFvY0XgTlbDH20G/GIiIiIiIiIiAxV1J48qddxiAyq3NoTg+DPLV5/DbiyG4GIiIiIiIiIiIhIdzUpEfoNYKQuswf7EF/oUiwiIiIiIiIiIiLSRY1JhBaFhNck1dKZssvov4AtVBtURERERET6RE4j2EGR0+tBREQkSyNqhE5WJEM3dtbMDbwHeMaH+HiPwxIREREREWnHHcDbTP/zXPAhLtrFeDrmrPk7sPYIQ27tViwiIjL4GrMidEo+xOd8iF5JUBERERER6Tc+xGeBH44w5NRuxVKCn47w2tk+RN+1SEREZOA1MhEqIiIiIiLS5w4B9gFenOJ7LwDfBY7sRUCd8CGeCewHPDnFt18j/Xfs1JOgRERkYI3pdQAiIiIiIiLSGWfNTIADJgH3+BD7sqams2YssBwwHrjdh/hGj0MSERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERFpiv8PEgaxUG5Ncm0AAAAASUVORK5CYII=';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const live=f=>f.s===G;
+const isK=f=>f.n.startsWith('Kanata');
+const fam=f=>live(f)?`'${f.n}',sans-serif`:`'Zen Maru Gothic',sans-serif`;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let st=Object.assign({tab:'ja',cat:'all',wt:'reg',fs:32,view:'card',kanji:false},store.get('ff-st',{}));
+let pins=store.get('ff-pins',[]).filter(n=>ALL.some(f=>f.n===n));
+let sel=new Set([0,1]);
+const cw={}; // カードごとに選んだ太さ
+const save=()=>{store.set('ff-st',st);store.set('ff-pins',pins)};
+// フォントは画面に入ったものだけ読み込む
+const loaded=new Set();
+function load(f){if(!live(f)||loaded.has(f.n))return;loaded.add(f.n);
+const q=f.w.length>1?`:wght@${f.w.join(';')}`:'';
+const l=document.createElement('link');l.rel='stylesheet';l.href=`https://fonts.googleapis.com/css2?family=${f.n.replace(/ /g,'+')}${q}&display=swap`;document.head.appendChild(l)}
+const byName=n=>ALL.find(f=>f.n===n);
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=byName(e.target.dataset.f);if(f)load(f);io.unobserve(e.target)}}),{rootMargin:'400px 0px'}):null;
+function watch(){document.querySelectorAll('[data-f]').forEach(el=>{io?io.observe(el):load(byName(el.dataset.f))})}
+const wOf=f=>{if(cw[f.n])return cw[f.n];const w=f.w;if(st.wt==='thin')return w[0];if(st.wt==='bold')return w[w.length-1];return w.reduce((a,b)=>Math.abs(b-400)<Math.abs(a-400)?b:a)};
+const txt=f=>(f.l==='ja'?$('tja').value:$('ten').value)||(f.l==='ja'?'わたしらしく':'Be yourself');
+const EL={ja:'あいうえお アイウエオ 永遠の森 Aa 123',en:'Aa Bb Cc Gg Rr 0123 &?!'};
+const wRange=w=>w.length===1?'1種類':`${w.length}種類（${w[0]}〜${w[w.length-1]}）`;
+const KTXT={'◎':'漢字 ◎','△':'漢字 △ 一部のみ','×':'漢字 × かなのみ'};
+function sampleHTML(f){return isK(f)?`<img src="${KIMG}" alt="わたしらしく、暮らす。（Kanataで書いた見本）" style="display:block;height:var(--fs,32px);width:auto;max-width:100%">`:esc(txt(f))}
+function card(f,score){
+const on=pins.includes(f.n),w=wOf(f);
+const link=isK(f)?'<p>※見本は画像です（入力した文字は反映されません）。フロップデザインで購入できるよ</p>':live(f)?`<a href="https://fonts.google.com/specimen/${f.n.replace(/ /g,'+')}" target="_blank" rel="noopener">Google Fontsで見る</a>`:'<p>※ここでは見本を表示できません。配布元で確認してね</p>';
+const wts=live(f)&&f.w.length>1?`<div class="wts" aria-label="太さ">${f.w.map(x=>`<button data-w="${x}" data-n="${esc(f.n)}" aria-pressed="${x===w}" style="font-weight:${x}"><b>${f.l==='ja'?'あ':'a'}</b><i>${x}</i></button>`).join('')}</div>`:'';
+return `<div class="fc${on?' on':''}" data-f="${esc(f.n)}" style="font-family:${fam(f)}">
+<div class="top"><div class="n" style="font-family:'Zen Maru Gothic',sans-serif">${esc(f.n)}</div><button class="pinb" data-pin="${esc(f.n)}" aria-pressed="${on}">${on?'比べ中':'＋比べる'}</button></div>
+<div class="s" data-l="${f.l}" style="font-weight:${w}">${sampleHTML(f)}</div>
+${isK(f)||!live(f)?'':`<div class="el" style="font-weight:${w}">${EL[f.l]}</div>`}
+${wts}
+<div class="meta" style="font-family:'Zen Maru Gothic',sans-serif">${live(f)?'':`<span class="src">${esc(f.s)}</span>`}<span>${esc(f.c)}</span><span>太さ ${wRange(f.w)}</span>${f.k?`<span${f.k==='◎'?'':' class="kx"'}>${KTXT[f.k]}</span>`:''}</div>
+<p style="font-family:'Zen Maru Gothic',sans-serif">${esc(f.d)}</p>${score?`<div class="match" style="font-family:'Zen Maru Gothic',sans-serif">選んだ雰囲気に ${score}つ合う</div>`:''}<div style="font-family:'Zen Maru Gothic',sans-serif">${link}</div></div>`}
+function renderCmp(){
+if(!pins.length){$('cmp').innerHTML='';return}
+$('cmp').innerHTML=`<div class="cmp" style="--fs:${st.fs}px"><h3>比べているフォント（${pins.length}）</h3><p class="hint">「＋比べる」を押したフォントが、ここに同じ文章で並ぶよ。見出し用・本文用の組み合わせ探しに。</p>${pins.map(n=>{const f=byName(n);return `<div class="r" data-f="${esc(n)}"><div class="nm">${esc(n)}<small>${esc(f.c)}・太さ${f.w.length}種類</small></div><div class="sm" data-l="${f.l}" style="font-family:${fam(f)};font-weight:${wOf(f)}">${sampleHTML(f)}</div><button class="x" data-pin="${esc(n)}">はずす</button></div>`}).join('')}<button class="x" id="clr">ぜんぶはずす</button></div>`}
+function ctrlHTML(){
+const n=c=>J.filter(f=>c==='all'||f.c===c).length;
+return `<div class="ctrl">
+<div><p class="lb">分類</p><div class="seg" id="cats">${['all',...CATS].map(c=>`<button data-cat="${c}" aria-pressed="${st.cat===c}">${c==='all'?'すべて':c}<small> ${n(c)}</small></button>`).join('')}</div></div>
+<div class="row2">
+<div><p class="lb">太さ（それぞれのフォントで一番近い太さを表示）</p><div class="seg">${[['thin','いちばん細い'],['reg','ふつう'],['bold','いちばん太い']].map(([k,v])=>`<button data-wt="${k}" aria-pressed="${st.wt===k}">${v}</button>`).join('')}</div></div>
+<div><p class="lb"><label for="fs" style="display:inline;margin:0;font-size:inherit">文字の大きさ <span id="fsv">${st.fs}px</span></label></p><input type="range" id="fs" min="18" max="72" step="2" value="${st.fs}"></div>
+<div><p class="lb">並べ方</p><div class="seg">${[['card','カード（くわしく）'],['list','1行ずつ（見比べやすい）']].map(([k,v])=>`<button data-view="${k}" aria-pressed="${st.view===k}">${v}</button>`).join('')}</div></div>
+<label class="ck"><input type="checkbox" id="kj" ${st.kanji?'checked':''}>漢字がふつうに使えるものだけ</label>
+</div></div>`}
+function render(){
+['ja','rec','en'].forEach(t=>$('tab-'+t).setAttribute('aria-selected',st.tab===t));
+renderCmp();
+const out=$('out');out.className=st.view==='list'&&st.tab!=='rec'?'list':'';out.style.setProperty('--fs',st.fs+'px');
+if(st.tab==='ja'){
+$('ctrl').innerHTML=ctrlHTML();
+const list=J.filter(f=>(st.cat==='all'||f.c===st.cat)&&(!st.kanji||f.k==='◎'));
+const cats=st.cat==='all'?CATS:[st.cat];
+out.innerHTML=`<p class="count">${list.filter(live).length}種類${list.some(f=>!live(f))?'（＋うさしほ愛用'+list.filter(f=>!live(f)).length+'）':''}を表示中${pins.length?'':'　・　気になるものは「＋比べる」で上に並べられるよ'}</p>`+cats.map(c=>{const l=list.filter(f=>f.c===c);return l.length?`<div class="group"><h3>${c}<small>${l.length}種類　${CATD[c]}</small></h3><div class="grid">${l.map(f=>card(f,0)).join('')}</div></div>`:''}).join('');
+}else if(st.tab==='en'){
+$('ctrl').innerHTML=`<div class="ctrl"><div class="row2"><div><p class="lb">太さ</p><div class="seg">${[['thin','いちばん細い'],['reg','ふつう'],['bold','いちばん太い']].map(([k,v])=>`<button data-wt="${k}" aria-pressed="${st.wt===k}">${v}</button>`).join('')}</div></div><div><p class="lb"><label for="fs" style="display:inline;margin:0;font-size:inherit">文字の大きさ <span id="fsv">${st.fs}px</span></label></p><input type="range" id="fs" min="18" max="72" step="2" value="${st.fs}"></div><div><p class="lb">並べ方</p><div class="seg">${[['card','カード'],['list','1行ずつ']].map(([k,v])=>`<button data-view="${k}" aria-pressed="${st.view===k}">${v}</button>`).join('')}</div></div></div></div>`;
+out.innerHTML=`<div class="grid">${E.map(f=>card(f,0)).join('')}</div>`;
+}else{
+$('ctrl').innerHTML=`<div class="ctrl"><div><p class="lb">どんな雰囲気にしたい？（いくつでも・参考程度に）</p><div class="chips">${MOODS.map((m,i)=>`<button class="chip" data-mood="${i}" aria-pressed="${sel.has(i)}">${m}</button>`).join('')}</div></div></div>`;
+if(!sel.size){out.innerHTML='<p class="empty">上から雰囲気を選んでね🐰</p>'}
+else{const sc=ALL.map(f=>[f,f.m.filter(i=>sel.has(i)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+out.innerHTML=[['ja','日本語フォント'],['en','英字フォント']].map(([l,h])=>{const g=sc.filter(x=>x[0].l===l);return `<div class="group"><h3>${h}<small>${g.length}種類</small></h3><div class="grid">${g.map(x=>card(x[0],x[1])).join('')||'<p class="empty">該当なし</p>'}</div></div>`}).join('')}
+}
+watch();prompt();save();
+}
+function prompt(){
+const ms=[...sel].map(i=>MOODS[i]);
+let names;
+if(pins.length)names=pins.filter(n=>live(byName(n)));
+else{const top=ALL.filter(f=>live(f)&&f.m.some(i=>sel.has(i)));names=[...top.filter(f=>f.l==='ja').slice(0,3),...top.filter(f=>f.l==='en').slice(0,2)].map(f=>f.n)}
+$('prompt').textContent=`わたしは「○○」という活動をしています。\n「${ms.join('・')||'○○'}」な雰囲気のブランドにしたいです。\n\n・Google Fontsから、見出し／本文／英字のフォントの組み合わせを5パターン提案してください\n・候補には ${names.join('、')||'（雰囲気に合うもの）'} を${pins.length?'必ず':''}含めて検討してください\n・同じ文章「${$('tja').value}」を各パターンで表示したお試しページを作って、見比べられるようにしてください\n・ブランドカラーは ○○（カラーコード）です。ページにも反映してください\n・それぞれの組み合わせの印象と、向いている場面も教えてください`}
+function setFs(v){st.fs=+v;$('out').style.setProperty('--fs',v+'px');const c=document.querySelector('.cmp');if(c)c.style.setProperty('--fs',v+'px');const s=$('fsv');if(s)s.textContent=v+'px';save()}
+function updText(){document.querySelectorAll('[data-l]').forEach(el=>{const f=byName(el.closest('[data-f]').dataset.f);if(!isK(f))el.textContent=txt(f)});prompt()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(b.id==='tab-ja'||b.id==='tab-rec'||b.id==='tab-en'){st.tab=b.id.slice(4);render()}
+else if(d.cat){st.cat=d.cat;render()}
+else if(d.wt){st.wt=d.wt;for(const k in cw)delete cw[k];render()}
+else if(d.view){st.view=d.view;render()}
+else if(d.mood){const i=+d.mood;sel.has(i)?sel.delete(i):sel.add(i);render()}
+else if(d.pin){const n=d.pin;pins=pins.includes(n)?pins.filter(x=>x!==n):[...pins,n];render()}
+else if(b.id==='clr'){pins=[];render()}
+else if(d.w){cw[d.n]=+d.w;const c=b.closest('.fc');c.querySelectorAll('.s,.el').forEach(x=>x.style.fontWeight=d.w);c.querySelectorAll('.wts button').forEach(x=>x.setAttribute('aria-pressed',x===b));const r=document.querySelector(`.cmp .r[data-f="${CSS.escape(d.n)}"] .sm`);if(r)r.style.fontWeight=d.w}
+else if(b.id==='copy'){navigator.clipboard.writeText($('prompt').textContent).then(()=>$('copied').textContent='コピーしたよ！AIにそのまま貼り付けてね').catch(()=>$('copied').textContent='コピーできなかったので、上の文章を長押しして選んでね')}});
+document.addEventListener('input',e=>{if(e.target.id==='fs')setFs(e.target.value);else if(e.target.id==='tja'||e.target.id==='ten')updText()});
+document.addEventListener('change',e=>{if(e.target.id==='kj'){st.kanji=e.target.checked;render()}});
+const g=J.filter(f=>live(f));
+$('stats').innerHTML=`<span>Google日本語フォント <b>${g.length}</b>種類</span><span>明朝 <b>${g.filter(f=>f.c==='明朝').length}</b></span><span>ゴシック <b>${g.filter(f=>f.c==='ゴシック').length}</b></span><span>丸ゴシック <b>${g.filter(f=>f.c==='丸ゴシック').length}</b></span><span>手書き風 <b>${g.filter(f=>f.c==='手書き風').length}</b></span><span>筆・和 <b>${g.filter(f=>f.c==='筆・和').length}</b></span><span>ポップ・デザイン <b>${g.filter(f=>f.c==='ポップ・デザイン').length}</b></span><span>＋うさしほ愛用 <b>2</b></span>`;
+render();
+}
+</script>
+</body>
+</html>
