@@ -50,6 +50,43 @@ image-slot { touch-action: pan-y; }
 #schedule article p { font-size: 14px !important; line-height: 1.9 !important; }
 #faq details { border: 1px solid #E8C4C0 !important; border-radius: 20px; padding: 0 24px; background: #fff; }
 [data-screen-label="Profile"] ol + div { background: #fff; border-radius: 24px; padding: 28px !important; border: 1px solid #E8C4C0 !important; }
+
+/* ===== 2027 refresh: こげ茶 × クリーム × 水色 × 手書き ===== */
+:root { --color-bg: #F4EEE6; --color-surface: #EDE5DA; --color-text: #3B302A; --color-divider: color-mix(in srgb, #3B302A 14%, transparent); --color-accent-700: #5E7891; --color-accent-900: #3B302A; --ink: #3B302A; --cream: #F4EEE6; --card: #FFFCF8; --blue: #C9D8E8; --blue-ink: #5E7891; --line: rgba(59,48,42,.12); }
+body { background: var(--cream); color: var(--ink); }
+h1, h2, h3 { color: var(--ink); }
+/* 英字の見出しラベル → 手書き */
+main span[style*="letter-spacing: 0.16em"][style*="uppercase"], #join span[style*="letter-spacing: 0.16em"][style*="uppercase"] { font-family: 'Reenie Beanie', cursive !important; text-transform: none !important; letter-spacing: 0 !important; font-size: clamp(38px, 5vw, 50px) !important; line-height: 1 !important; color: var(--blue-ink) !important; margin-bottom: 10px !important; transform: rotate(-2deg); transform-origin: left; }
+#october span[style*="letter-spacing: 0.3em"], [data-screen-label="Special Teaser"] span[style*="letter-spacing: 0.3em"] { font-family: 'Josefin Sans', sans-serif !important; }
+[data-hero-text] > span:first-child { font-family: 'Josefin Sans', sans-serif !important; text-transform: uppercase !important; letter-spacing: .3em !important; font-size: 12px !important; transform: none; }
+#price span[style*="uppercase"] { transform: none; transform-origin: center; }
+/* 細い数字 → Josefin */
+[style*="'Raleway', sans-serif"], [style*="'Raleway',sans-serif"] { font-family: 'Josefin Sans', sans-serif !important; font-weight: 300 !important; }
+/* 濃い色の面 → こげ茶 */
+[style*="background: #574B47"], [style*="background:#574B47"] { background: var(--ink) !important; }
+#october { background: var(--ink) !important; box-shadow: 0 0 0 100vmax var(--ink) !important; }
+#october span[style*="letter-spacing: 0.16em"] { color: var(--blue) !important; }
+/* ピンクの面 → やさしい水色 */
+#voices, #price { background: #DFE7EF !important; box-shadow: 0 0 0 100vmax #DFE7EF !important; }
+#price > div { border-color: rgba(59,48,42,.25) !important; background: rgba(255,252,248,.55); }
+#voices article, #voices [style*="background: #fff"], #voices [style*="background:#fff"] { box-shadow: 0 10px 28px rgba(59,48,42,.06); }
+/* カード：ピンク枠 → うすい線＋ふんわり影 */
+[style*="border: 1px solid #E8C4C0"], [style*="border:1px solid #E8C4C0"] { border-color: var(--line) !important; }
+[data-screen-label="Lifestyle"] > div[style*="column-gap"] > div, [data-screen-label="Recommend"] ul, #features > div[style*="border-top"] > div, #schedule article, #faq details, [data-screen-label="Profile"] ol + div, [data-arch-strip] > article { border: 1px solid var(--line) !important; background: var(--card) !important; box-shadow: 0 10px 30px rgba(59,48,42,.05); }
+[data-arch-strip] > article { border-radius: 24px !important; }
+/* ボタン */
+.btn-primary[style*="#574B47"] { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--cream) !important; }
+a[style*="background: #E8C4C0"] { background: var(--blue) !important; border-color: var(--blue) !important; color: var(--ink) !important; }
+.btn { box-shadow: 0 8px 20px rgba(59,48,42,.12); transition: transform .2s ease, box-shadow .2s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(59,48,42,.16); }
+/* 文字色 */
+[style*="color: #574B47"], [style*="color:#574B47"] { color: var(--ink) !important; }
+a[style*="background: #574B47"], a[style*="background:#574B47"], #october [style*="color: #FAF6F2"] { color: var(--cream) !important; }
+.plate { border-radius: 28px; box-shadow: 0 20px 44px rgba(59,48,42,.12); }
+footer { background: var(--ink) !important; }
+main [data-hero-text] > span:first-child { font-family: 'Josefin Sans', sans-serif !important; text-transform: uppercase !important; letter-spacing: .3em !important; font-size: 12px !important; line-height: 1.6 !important; transform: none !important; margin-bottom: 24px !important; }
+#voices > h2, #voices > p { color: var(--ink) !important; }
+@media (max-width: 720px) { main [data-hero-text] > span:first-child { color: #F4EEE6 !important; } }
 @media (max-width: 720px) {
   [data-hero] { position: relative; display: flex !important; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 76px); margin: 0 calc(-1 * clamp(20px, 5vw, 72px)); padding: 0 clamp(20px, 5vw, 72px) 40px !important; }
   [data-hero-photo] { position: absolute !important; inset: 0; max-width: none !important; aspect-ratio: auto !important; border-radius: 0 !important; z-index: 0; }
