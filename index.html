@@ -84,6 +84,7 @@ a[style*="background: #E8C4C0"] { background: var(--blue) !important; border-col
 a[style*="background: #574B47"], a[style*="background:#574B47"], #october [style*="color: #FAF6F2"] { color: var(--cream) !important; }
 .plate { border-radius: 28px; box-shadow: 0 20px 44px rgba(59,48,42,.12); }
 footer { background: var(--ink) !important; }
+[data-screen-label="Special Teaser"] { display: none !important; } /* 12/31 大晦日特別版：上の特別ブロックと重なるので一時的に非表示 */
 main [data-hero-text] > span:first-child { font-family: 'Josefin Sans', sans-serif !important; text-transform: uppercase !important; letter-spacing: .3em !important; font-size: 12px !important; line-height: 1.6 !important; transform: none !important; margin-bottom: 24px !important; }
 #voices > h2, #voices > p { color: var(--ink) !important; }
 @media (max-width: 720px) { main [data-hero-text] > span:first-child { color: #F4EEE6 !important; } }
@@ -177,6 +178,34 @@ html[data-play="on"] article.card:hover { transform: translateY(-6px) rotate(-1d
 
 <main id="top" style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px);">
 
+  <!-- NEW YEAR'S EVE SPECIAL (12/31) -->
+  <section id="nye" data-screen-label="Year End Special" style="position: relative; margin: 0 calc(-1 * clamp(20px, 5vw, 72px)); padding: clamp(56px, 9vw, 104px) clamp(20px, 5vw, 72px) clamp(64px, 9vw, 112px); background-color: #2E2520; background-image: radial-gradient(circle at 8% 12%, rgba(226,185,122,.55) 0 2px, transparent 3px), radial-gradient(circle at 88% 8%, rgba(201,216,232,.6) 0 2px, transparent 3px), radial-gradient(circle at 18% 46%, rgba(201,216,232,.45) 0 1.5px, transparent 2.5px), radial-gradient(circle at 93% 38%, rgba(226,185,122,.5) 0 2.5px, transparent 3.5px), radial-gradient(circle at 6% 78%, rgba(226,185,122,.4) 0 2px, transparent 3px), radial-gradient(circle at 82% 70%, rgba(201,216,232,.45) 0 1.5px, transparent 2.5px), radial-gradient(circle at 50% 0%, rgba(226,185,122,.16), transparent 55%); color: #F3ECE3; text-align: center; overflow: hidden;">
+    <div style="position: absolute; inset: 14px; border: 1px solid rgba(226,185,122,.35); border-radius: 28px; pointer-events: none;"></div>
+    <div style="position: relative; max-width: 760px; margin: 0 auto;">
+      <span style="display: block; font-family: 'Josefin Sans', sans-serif; font-weight: 300; letter-spacing: .3em; font-size: 12px; color: #E2B97A;">LAST DAY · DEC 31 · 2026</span>
+      <p style="margin: 14px 0 0; font-family: 'Reenie Beanie', cursive; font-weight: 400; font-size: clamp(72px, 14vw, 140px); line-height: .8; color: #E2B97A; transform: rotate(-4deg);">Last day!</p>
+      <p style="display: inline-block; margin: 30px 0 0; padding: 10px 26px; border-radius: 999px; background: #E2B97A; color: #2E2520; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: clamp(18px, 2.6vw, 22px); line-height: 1.5;">＼ 本日23:59まで 🐰 ／</p>
+      <h1 style="margin: 22px 0 0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-weight: 500; font-size: clamp(30px, 5vw, 50px); line-height: 1.45; color: #F3ECE3;">うさとあそ部<br>年内最後の<br data-sp-br="">特別入部受付！</h1>
+      <p style="margin: 24px auto 0; font-size: 15px; line-height: 2.1; color: #D9CFC4;">こんにちは、うさしほです🐰🤍<br>今日は大晦日ですね。<br>2026年もありがとうございました☺️</p>
+      <div style="margin: 36px auto 0; max-width: 620px; padding: clamp(24px, 4vw, 34px) clamp(20px, 4vw, 34px); border-radius: 26px; background: #F3ECE3; color: #3B302A; box-shadow: 0 22px 50px rgba(0,0,0,.3);">
+        <p style="margin: 0; font-size: 14px; letter-spacing: .08em; color: #B9706A;">⚠️ 今日が最後のチャンス！</p>
+        <p style="margin: 8px 0 0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: clamp(20px, 3vw, 24px); line-height: 1.6;"><span style="font-family: 'Reenie Beanie', cursive; font-weight: 400; font-size: 2.4em; line-height: .7; color: #5E7891; padding-right: 4px;">47</span>本・約<span style="font-family: 'Reenie Beanie', cursive; font-weight: 400; font-size: 2.4em; line-height: .7; color: #5E7891; padding: 0 4px;">60</span>時間の<br>全アーカイブが見放題なのは、<br><span style="background: linear-gradient(transparent 62%, rgba(226,185,122,.55) 62%); padding: 0 4px;">今日が最後のチャンス！</span></p>
+      </div>
+      <p style="margin: 32px auto 0; font-size: 15px; line-height: 2.1; color: #D9CFC4;"><b style="color: #F3ECE3; font-weight: 500;">2027年からは会費を値上げします。</b><br>月額5,500円で入れるのも、<br>これまでの講義アーカイブをすべて見られるのも、<br>今回の入部が最後の予定です。<br>次回の募集時期も、現時点では未定です◎</p>
+      <p style="margin: 40px 0 0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: clamp(18px, 2.6vw, 22px); line-height: 1.7; color: #F3ECE3;">🎥 これまでの講義はこんな内容</p>
+      <ul style="list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px;"><li style="display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: 16px; background: rgba(243,236,227,.07); border: 1px solid rgba(226,185,122,.28); font-size: 15px; line-height: 1.7; color: #F3ECE3; text-align: left;"><span style="color: #E2B97A; flex: none;">✔︎</span>ChatGPT・ClaudeなどのAI活用</li><li style="display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: 16px; background: rgba(243,236,227,.07); border: 1px solid rgba(226,185,122,.28); font-size: 15px; line-height: 1.7; color: #F3ECE3; text-align: left;"><span style="color: #E2B97A; flex: none;">✔︎</span>Instagram発信・リール動画編集</li><li style="display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: 16px; background: rgba(243,236,227,.07); border: 1px solid rgba(226,185,122,.28); font-size: 15px; line-height: 1.7; color: #F3ECE3; text-align: left;"><span style="color: #E2B97A; flex: none;">✔︎</span>Canva・デザイン・世界観づくり</li><li style="display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: 16px; background: rgba(243,236,227,.07); border: 1px solid rgba(226,185,122,.28); font-size: 15px; line-height: 1.7; color: #F3ECE3; text-align: left;"><span style="color: #E2B97A; flex: none;">✔︎</span>WEBサイト・公式LINE・Notion</li><li style="display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: 16px; background: rgba(243,236,227,.07); border: 1px solid rgba(226,185,122,.28); font-size: 15px; line-height: 1.7; color: #F3ECE3; text-align: left;"><span style="color: #E2B97A; flex: none;">✔︎</span>好きなことを仕事につなげる方法</li><li style="display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: 16px; background: rgba(243,236,227,.07); border: 1px solid rgba(226,185,122,.28); font-size: 15px; line-height: 1.7; color: #F3ECE3; text-align: left;"><span style="color: #E2B97A; flex: none;">✔︎</span>うさしほのリアルなお仕事の裏側</li></ul>
+      <p style="margin: 40px 0 0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: 17px; line-height: 2.1; color: #F3ECE3;">2027年は、<br>新しいことに挑戦したい！<br>もっと自分らしく、自由に働きたい！<br>そんな方は、ぜひこの機会に☺️</p>
+      <div style="margin: 36px auto 0; max-width: 480px; padding: 24px 26px; border-radius: 24px; border: 1.5px solid #E2B97A; background: rgba(226,185,122,.08);">
+        <p style="margin: 0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: 20px; line-height: 1.6; color: #E2B97A;">🐰 年内最後の入部受付</p>
+        <p style="margin: 10px 0 0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: clamp(22px, 3.4vw, 28px); line-height: 1.5; color: #F3ECE3;">12/31（木）本日23:59まで</p>
+        <p style="margin: 4px 0 0; font-size: 16px; line-height: 1.8; color: #D9CFC4;">月額5,500円</p>
+        <a href="join.html" class="btn btn-primary" style="display: inline-block; margin-top: 18px; text-decoration: none; padding: 16px 34px; font-size: 16px; background: #E2B97A; border-color: #E2B97A; color: #2E2520; font-weight: 900;" style-hover="background: #EBC892; border-color: #EBC892; color: #2E2520;">今日のうちに入部する →</a>
+      </div>
+      <p style="margin: 40px 0 0; font-size: 15px; line-height: 2.1; color: #D9CFC4;">2027年も一緒に楽しんでいきましょう〜🌱<br>よいお年を🐰🤍</p>
+      <p style="margin: 10px 0 0; font-family: 'Reenie Beanie', cursive; font-weight: 400; font-size: clamp(44px, 7vw, 64px); line-height: .9; color: #C9D8E8; transform: rotate(-3deg);">see you in 2027</p>
+    </div>
+  </section>
+
   <!-- HERO -->
   <section data-hero="" data-screen-label="Hero" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(40px, 6vw, 96px); align-items: center; padding: clamp(56px, 9vw, 120px) 0 clamp(64px, 9vw, 112px);">
     <div data-hero-text="">
@@ -187,7 +216,7 @@ html[data-play="on"] article.card:hover { transform: translateY(-6px) rotate(-1d
       <ul style="list-style: none; padding: 0; margin: 36px 0 0; border-top: 1px solid var(--color-divider);">
         <li style="display: flex; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--color-divider); font-size: 16px;"><span style="font-family: 'Raleway', sans-serif; font-weight: 100; font-size: 20px; color: var(--color-accent); font-feature-settings: 'tnum' 1; min-width: 28px;">01</span>月1うさしほの裏側シェア会</li>
         <li style="display: flex; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--color-divider); font-size: 16px;"><span style="font-family: 'Raleway', sans-serif; font-weight: 100; font-size: 20px; color: var(--color-accent); font-feature-settings: 'tnum' 1; min-width: 28px;">02</span>月1グループコンサル</li>
-        <li style="display: flex; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--color-divider); font-size: 16px;"><span style="font-family: 'Raleway', sans-serif; font-weight: 100; font-size: 20px; color: var(--color-accent); font-feature-settings: 'tnum' 1; min-width: 28px;">03</span>アーカイブ見放題（30時間〜）</li>
+        <li style="display: flex; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--color-divider); font-size: 16px;"><span style="font-family: 'Raleway', sans-serif; font-weight: 100; font-size: 20px; color: var(--color-accent); font-feature-settings: 'tnum' 1; min-width: 28px;">03</span>アーカイブ見放題（47本・約60時間）</li>
       </ul>
       <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 36px;">
         <a href="join.html" class="btn btn-primary" style="text-decoration: none; padding: 14px 28px; font-size: 16px; background: #574B47; border-color: #574B47; color: #fff; font-weight: 900;" style-hover="background: #3F3633; border-color: #3F3633; color: #fff;">うさとあそ部に入部する</a>
@@ -204,8 +233,9 @@ html[data-play="on"] article.card:hover { transform: translateY(-6px) rotate(-1d
     <a href="#october" style="position: relative; display: block; border-radius: 28px; background: #3B302A; color: #F3ECE3; text-decoration: none; padding: clamp(24px, 5vw, 36px) clamp(22px, 5vw, 40px); box-shadow: 0 18px 40px rgba(59,48,42,.22); overflow: hidden;" style-hover="color: #F3ECE3;">
       <span style="display: block; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.3em; color: #C9D8E8;">LAST CHANCE 2026</span>
       <span style="display: block; margin-top: 6px; font-family: 'Reenie Beanie', cursive; font-weight: 400; font-size: clamp(44px, 9vw, 64px); line-height: .9; color: #C9D8E8; transform: rotate(-3deg); transform-origin: left;">12.29 – 12.31</span>
-      <span style="display: block; margin-top: 14px; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: clamp(22px, 4vw, 28px); line-height: 1.5;">＼ 年内最後の特別入部期間 ／</span>
-      <span style="display: block; margin-top: 8px; font-size: 14px; line-height: 1.9; color: #D9CFC4;">今の会費で入部できる、2026年最後のチャンス。<br>過去の講義がぜんぶ見られるのも、今回の入部までの予定です。</span>
+      <span style="display: block; margin-top: 14px; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: clamp(22px, 4vw, 28px); line-height: 1.5;">＼ 47本・約60時間の<br>講義が見放題！／</span>
+      <span style="display: block; margin-top: 4px; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: clamp(16px, 3vw, 19px); line-height: 1.6; color: #F3ECE3;">年内最後の特別入部受付 🐰</span>
+      <span style="display: block; margin-top: 8px; font-size: 14px; line-height: 1.9; color: #D9CFC4;">現在の会費で、これまでの講義アーカイブを<br>すべて見られるのは、12月31日の入部受付が最後です！</span>
       <span style="display: inline-block; margin-top: 16px; padding: 8px 20px; border-radius: 999px; background: #C9D8E8; color: #3B302A; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: 15px;">12/31（木）23:59まで｜詳しく見る ↓</span>
     </a>
   </div>
@@ -401,25 +431,30 @@ html[data-play="on"] article.card:hover { transform: translateY(-6px) rotate(-1d
   <section id="october" data-screen-label="Special Entry" style="padding: clamp(64px, 9vw, 112px) 0; scroll-margin-top: 72px; background: #574B47; box-shadow: 0 0 0 100vmax #574B47; clip-path: inset(0 -100vmax); color: #FAF6F2; text-align: center;">
     <span style="display: block; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 13px; letter-spacing: 0.3em; color: #C9D8E8;">LAST CHANCE 2026</span>
     <p style="margin: 10px 0 0; font-family: 'Reenie Beanie', cursive; font-weight: 400; font-size: clamp(64px, 12vw, 120px); line-height: .85; color: #C9D8E8; transform: rotate(-3deg);">12.29 – 12.31</p>
-    <h2 style="font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-weight: 500; font-size: clamp(28px, 4.6vw, 46px); line-height: 1.5; margin: 28px 0 0; color: #FAF6F2;">＼ 年内最後の<br data-sp-br="">特別入部期間 ／</h2>
-    <p style="margin: 14px 0 0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: clamp(17px, 2.4vw, 20px); line-height: 1.9; color: rgba(250,246,242,.92);">2027年、もっと自分らしく働きたいあなたへ。</p>
-    <p style="margin: 22px auto 0; max-width: 560px; font-size: 15px; line-height: 2.1; color: #D9CFC4;">好きなことや得意なことを仕事につなげたい。<br>新しい一歩を踏み出したい。<br>そんな方に向けて、12月31日までの3日間限定で<br>うさとあそ部の入部受付をOPENします🐰</p>
-    <div style="max-width: 880px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px;">
-      <div style="padding: 24px 24px 22px; border-radius: 22px; background: rgba(243,236,227,.07); border: 1px solid rgba(201,216,232,.25); text-align: left;">
-        <span style="display: block; font-family: 'Reenie Beanie', cursive; font-weight: 400; font-size: 44px; line-height: 1; color: #C9D8E8;">01</span>
-        <p style="margin: 8px 0 0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: 19px; line-height: 1.6; color: #F3ECE3;">2026年最後の入部チャンス</p>
-        <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.9; color: #D9CFC4;">受付は12/31（木）23:59まで。新しい年を、新しい環境でスタートできます。</p>
-      </div>
-      <div style="padding: 24px 24px 22px; border-radius: 22px; background: rgba(243,236,227,.07); border: 1px solid rgba(201,216,232,.25); text-align: left;">
-        <span style="display: block; font-family: 'Reenie Beanie', cursive; font-weight: 400; font-size: 44px; line-height: 1; color: #C9D8E8;">02</span>
-        <p style="margin: 8px 0 0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: 19px; line-height: 1.6; color: #F3ECE3;">今の月額5,500円で入部できる</p>
-        <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.9; color: #D9CFC4;">2027年からは会費の改定を予定しています。</p>
-      </div>
-      <div style="padding: 24px 24px 22px; border-radius: 22px; background: rgba(243,236,227,.07); border: 1px solid rgba(201,216,232,.25); text-align: left;">
-        <span style="display: block; font-family: 'Reenie Beanie', cursive; font-weight: 400; font-size: 44px; line-height: 1; color: #C9D8E8;">03</span>
-        <p style="margin: 8px 0 0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: 19px; line-height: 1.6; color: #F3ECE3;">過去の講義アーカイブをすべて見られる</p>
-        <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.9; color: #D9CFC4;">これまでの講義がぜんぶ見られるのは、今回の入部までの予定です◎</p>
-      </div>
+    <h2 style="font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-weight: 500; font-size: clamp(28px, 4.6vw, 46px); line-height: 1.5; margin: 28px 0 0; color: #FAF6F2;">＼ 47本・約60時間の<br data-sp-br="">講義が見放題！／</h2>
+    <p style="margin: 10px 0 0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: clamp(20px, 3vw, 26px); line-height: 1.7; color: #F3ECE3;">年内最後の特別入部受付 🐰</p>
+    <p style="margin: 22px auto 0; max-width: 600px; font-size: 15px; line-height: 2.1; color: #D9CFC4;">現在の会費で、これまでの講義アーカイブを<br>すべてご覧いただけるのは、<br><b style="color: #F3ECE3; font-weight: 500;">12月31日の入部受付が最後</b>です！</p>
+    <p style="margin: 14px auto 0; max-width: 600px; font-size: 15px; line-height: 2.1; color: #D9CFC4;">2027年からは、USATOASOBUも<br>さらにパワーアップしていきます🙌🏻</p>
+    <div style="max-width: 760px; margin: 40px auto 0; text-align: left;">
+      <p style="margin: 0; text-align: center; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: clamp(18px, 2.6vw, 22px); line-height: 1.7; color: #F3ECE3;">気づけば、これまでにお届けしてきた<br>動画コンテンツは<span style="font-family: 'Reenie Beanie', cursive; font-size: 1.9em; line-height: .8; color: #C9D8E8; padding: 0 4px;">47</span>本、約<span style="font-family: 'Reenie Beanie', cursive; font-size: 1.9em; line-height: .8; color: #C9D8E8; padding: 0 4px;">60</span>時間に！</p>
+      <ul style="list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px;">
+        <li style="display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: 16px; background: rgba(243,236,227,.07); border: 1px solid rgba(201,216,232,.22); font-size: 15px; line-height: 1.7; color: #F3ECE3;"><span style="color: #C9D8E8; flex: none;">✔︎</span>ChatGPT・ClaudeなどのAI活用</li><li style="display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: 16px; background: rgba(243,236,227,.07); border: 1px solid rgba(201,216,232,.22); font-size: 15px; line-height: 1.7; color: #F3ECE3;"><span style="color: #C9D8E8; flex: none;">✔︎</span>Instagram発信・リール動画編集</li><li style="display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: 16px; background: rgba(243,236,227,.07); border: 1px solid rgba(201,216,232,.22); font-size: 15px; line-height: 1.7; color: #F3ECE3;"><span style="color: #C9D8E8; flex: none;">✔︎</span>Canva・デザイン・世界観づくり</li><li style="display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: 16px; background: rgba(243,236,227,.07); border: 1px solid rgba(201,216,232,.22); font-size: 15px; line-height: 1.7; color: #F3ECE3;"><span style="color: #C9D8E8; flex: none;">✔︎</span>WEBサイト・公式LINE・Notion</li><li style="display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: 16px; background: rgba(243,236,227,.07); border: 1px solid rgba(201,216,232,.22); font-size: 15px; line-height: 1.7; color: #F3ECE3;"><span style="color: #C9D8E8; flex: none;">✔︎</span>好きなことを仕事につなげる方法</li><li style="display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: 16px; background: rgba(243,236,227,.07); border: 1px solid rgba(201,216,232,.22); font-size: 15px; line-height: 1.7; color: #F3ECE3;"><span style="color: #C9D8E8; flex: none;">✔︎</span>うさしほのリアルなお仕事の裏側</li>
+      </ul>
+      <p style="margin: 14px 0 0; text-align: center; font-size: 15px; line-height: 2.1; color: #D9CFC4;">などなど、盛りだくさんです👀</p>
+      <p style="margin: 6px 0 0; text-align: center; font-size: 13px; line-height: 1.8; color: rgba(250,246,242,.7);">※ 以前の講座には、ツールの画面や内容が今と変わっているものもあります。<br>最新の内容は、毎月の講座でアップデートしていきます🐰</p>
+    </div>
+    <div style="max-width: 600px; margin: 36px auto 0; padding: 22px 26px; border-radius: 22px; border: 1px solid rgba(201,216,232,.35); font-size: 15px; line-height: 2.1; color: #D9CFC4;">
+      2027年からは<b style="color: #F3ECE3; font-weight: 500;">会費の値上げ</b>と、<br><b style="color: #F3ECE3; font-weight: 500;">過去の講義アーカイブの公開範囲の変更</b>を行います。<br>また、次回の募集時期は未定です◎
+    </div>
+    <p style="margin: 36px auto 0; max-width: 600px; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: 17px; line-height: 2.1; color: #F3ECE3;">2027年は、新しいことに挑戦したい！<br>もっと自分らしく、自由に働きたい！<br>自分のできることや可能性を広げたい！</p>
+    <p style="margin: 14px auto 0; max-width: 600px; font-size: 15px; line-height: 2.1; color: #D9CFC4;">そんな方や、以前から気になっていた方は<br>ぜひこのチャンスに、2027年に向けて<br>新しい一歩を踏み出す準備をしてみてね☺️</p>
+    <p style="margin: 28px auto 0; max-width: 600px; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: clamp(19px, 2.8vw, 24px); line-height: 1.8; color: #C9D8E8;">知ること、学ぶこと、やってみること。</p>
+    <p style="margin: 8px auto 0; max-width: 600px; font-size: 15px; line-height: 2.1; color: #D9CFC4;">そこから広がる自分の可能性を、<br>2027年も一緒に楽しんでいきましょう〜！🌱</p>
+    <div style="max-width: 520px; margin: 36px auto 0; padding: 26px 28px 18px; border-radius: 24px; background: #F3ECE3; color: #3B302A; text-align: left; box-shadow: 0 18px 40px rgba(0,0,0,.18);">
+      <p style="margin: 0 0 10px; text-align: center; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: 20px; line-height: 1.6;">🐰 年内最後の特別入部受付</p>
+      <div style="display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(59,48,42,.15);"><span style="flex: none; width: 52px; font-size: 14px; color: #5E7891;">締切</span><span style="font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: 18px; line-height: 1.6;">12/31（木）23:59</span></div>
+      <div style="display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(59,48,42,.15);"><span style="flex: none; width: 52px; font-size: 14px; color: #5E7891;">会費</span><span style="font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: 18px; line-height: 1.6;">月額5,500円</span></div>
+      <div style="display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(59,48,42,.15);"><span style="flex: none; width: 52px; font-size: 14px; color: #5E7891;">特典</span><span style="font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: 18px; line-height: 1.6;">全47本・約60時間の動画が視聴可能</span></div>
     </div>
     <p style="margin: 24px 0 0; font-size: 13px; line-height: 1.8; color: rgba(250,246,242,.75);">※ すでに会員の方は、今まで通りご覧いただけるのでご安心ください☺️<br>おためし会員の方のステップアップも、再入部も大歓迎です🐰</p>
     <a href="#gift49" style="margin: 24px 0 0; display: inline-block; padding: 10px 22px; border-radius: 999px; background: #E8C4C0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: 15px; line-height: 1.6; color: #574B47; text-decoration: none;">🎁 入部特典｜うさしほの一問一答 完全版49問つき ↓</a>
@@ -536,7 +571,7 @@ html[data-play="on"] article.card:hover { transform: translateY(-6px) rotate(-1d
           <div style="display: flex; flex-wrap: wrap; gap: 8px;">
             <span class="tag tag-outline">SNS発信の裏側・リール作成</span><span class="tag tag-outline">AI活用術（ChatGPT・Geminiなど）</span><span class="tag tag-outline">働き方・マインドの話</span><span class="tag tag-outline">ツールの使い分け</span>
           </div>
-          <p style="margin: 20px 0 0; font-size: 14px; color: var(--color-accent-700);">過去30時間以上の動画見放題・録画アーカイブあり・いつでも視聴可能</p>
+          <p style="margin: 20px 0 0; font-size: 14px; color: var(--color-accent-700);">過去47本・約60時間の動画見放題・録画アーカイブあり・いつでも視聴可能</p>
         </div>
       </div>
 
@@ -568,7 +603,7 @@ html[data-play="on"] article.card:hover { transform: translateY(-6px) rotate(-1d
         <div style="font-size: 15px; line-height: 2; color: color-mix(in srgb, var(--color-text) 82%, transparent);">
           <p style="margin: 0; text-align: justify;">参加できない月があっても安心。いつでも学び直せる環境を用意しています。</p>
           <ul style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px;">
-            <li>— 過去講座（30時間以上）アーカイブ見放題</li>
+            <li>— 過去講座（47本・約60時間）アーカイブ見放題</li>
             <li>— 復習・学び直しOK</li>
             <li>— メンバーとの交流</li>
           </ul>
@@ -619,7 +654,7 @@ html[data-play="on"] article.card:hover { transform: translateY(-6px) rotate(-1d
     <div style="margin-top: 0;">
     <span style="display: block; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 20px;">Archive</span>
     <h2 style="font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-weight: 500; font-size: clamp(30px, 4vw, 44px); line-height: 1.45; margin: 0;">📚 これまでの講座（動画で受講OK）</h2>
-    <p style="font-size: 16px; line-height: 2; margin: 12px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">今回の特別入部期間に入部すると、10月〜12月に開催した講座を<br>すべて動画（アーカイブ）で受講できます🎥<br><span style="font-size: 14px;">※ 過去の講義がぜんぶ見られるのは、今回の入部までの予定です。</span></p>
+    <p style="font-size: 16px; line-height: 2; margin: 12px 0 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">今回の特別入部期間に入部すると、これまでの講座 全47本・約60時間を<br>すべて動画（アーカイブ）で受講できます🎥<br><span style="font-size: 14px;">※ 過去の講義がぜんぶ見られるのは、今回の入部までの予定です。</span></p>
     </div>
     <div style="margin-top: 32px; padding: clamp(24px, 4vw, 36px); border-radius: 24px; background: #574B47; color: #FAF6F2; text-align: center;">
       <p style="margin: 0; font-family: 'Kanata', var(--font-heading), 'Shippori Mincho', serif; font-size: clamp(20px, 3vw, 28px); line-height: 1.6;">🎥 入部すると、<br data-sp-br="">ここにある講座が<br><span style="background: linear-gradient(transparent 60%, rgba(232,196,192,.6) 60%); padding: 0 6px;">ぜんぶ見られます！</span></p>
@@ -627,7 +662,7 @@ html[data-play="on"] article.card:hover { transform: translateY(-6px) rotate(-1d
         <span style="padding: 6px 16px; border-radius: 999px; background: #FAF6F2; color: #574B47; font-size: 14px; font-weight: 700;">10月の講座 全3回</span>
         <span style="padding: 6px 16px; border-radius: 999px; background: #FAF6F2; color: #574B47; font-size: 14px; font-weight: 700;">11月の講座 全2回</span>
         <span style="padding: 6px 16px; border-radius: 999px; background: #FAF6F2; color: #574B47; font-size: 14px; font-weight: 700;">12月の講座 全2回</span>
-        <span style="padding: 6px 16px; border-radius: 999px; background: #E8C4C0; color: #574B47; font-size: 14px; font-weight: 700;">過去の講座 <span style="font-family: 'Raleway', sans-serif; font-weight: 100; line-height: 1; font-size: 20px;">30</span>時間以上</span>
+        <span style="padding: 6px 16px; border-radius: 999px; background: #E8C4C0; color: #574B47; font-size: 14px; font-weight: 700;">全<span style="font-family: 'Raleway', sans-serif; font-weight: 100; line-height: 1; font-size: 20px;">47</span>本・約<span style="font-family: 'Raleway', sans-serif; font-weight: 100; line-height: 1; font-size: 20px;">60</span>時間</span>
       </div>
       <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.9; color: rgba(250,246,242,.88);">当日参加できなくても、アーカイブでいつでも何度でも🐰</p>
     </div>
@@ -920,7 +955,7 @@ html[data-play="on"] article.card:hover { transform: translateY(-6px) rotate(-1d
 </sc-if>
 
 <sc-if value="{{ showSticky }}" hint-placeholder-val="{{ false }}">
-  <a href="join.html" class="btn btn-primary" style="position: fixed; right: 20px; bottom: 20px; z-index: 30; text-decoration: none; background: #E8C4C0; border: 3px solid #F7EFE1; color: #574B47; font-weight: 900; box-shadow: var(--shadow-md); padding: 12px 22px; white-space: nowrap;" style-hover="background: #DDB0AB; border-color: #F7EFE1; color: #574B47;">入部する ・ <span style="font-family: 'Kanata', var(--font-heading), serif;">12/31 23:59〆切</span></a>
+  <a href="join.html" class="btn btn-primary" style="position: fixed; right: 20px; bottom: 20px; z-index: 30; text-decoration: none; background: #E8C4C0; border: 3px solid #F7EFE1; color: #574B47; font-weight: 900; box-shadow: var(--shadow-md); padding: 12px 22px; white-space: nowrap;" style-hover="background: #DDB0AB; border-color: #F7EFE1; color: #574B47;">入部する ・ <span style="font-family: 'Kanata', var(--font-heading), serif;">本日23:59〆切</span></a>
 </sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;animations&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;表示&quot;},&quot;faqOpen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;表示&quot;},&quot;stickyCta&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;表示&quot;}}">
